@@ -1,0 +1,30 @@
+# ---------------- environment ----------------
+env:
+  horizon: 500             # H, CartPole-v1
+  reward_scale: 0.1        # r_h = 0.1 per step the pole stays up -> r(tau) in [0, 50]
+
+# ---------------- preference evaluators ----------------
+feedback:
+  human:  {zeta: 1.0, b: 0.0}    # true evaluator
+  biased: {zeta: 3.0, b: 2.0}    # biased evaluator (shift b = position bias)
+
+# ---------------- ZOPO ----------------
+algo:
+  iterations: 300
+  N: 11                    # batch pairs per iteration (odd: no sign(0) ties)
+  D: 5                     # trajectories per batch
+  K: 5                     # true queries per iteration (SF, TF-K)
+  mu: 0.5                  # perturbation distance
+  beta0: 0.5               # constant step size
+  step_schedule: constant  # constant | sqrt (beta0 / sqrt(t+1))
+  normalize: true          # g_t = sign * v / ||v||
+  theta_max: null          # null -> no projection
+  paired_scenarios: false  # true -> D0 and D1 use the same initial states
+  alpha_clip: null         # null -> alpha_bar from the biased link on [-H r_max, H r_max]
+
+# ---------------- evaluation ----------------
+eval:
+  every: 10
+  episodes: 50             # fixed evaluation scenarios
+
+workers: 4

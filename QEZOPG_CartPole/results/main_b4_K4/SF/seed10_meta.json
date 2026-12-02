@@ -1,0 +1,41 @@
+{
+  "config": {
+    "env": {
+      "horizon": 500,
+      "reward_scale": 0.1
+    },
+    "feedback": {
+      "human": {
+        "zeta": 1.0,
+        "b": 0.0
+      },
+      "biased": {
+        "zeta": 3.0,
+        "b": 4
+      }
+    },
+    "algo": {
+      "iterations": 300,
+      "N": 11,
+      "D": 5,
+      "K": 4,
+      "mu": 0.5,
+      "beta0": 0.5,
+      "step_schedule": "constant",
+      "normalize": true,
+      "theta_max": null,
+      "paired_scenarios": false,
+      "alpha_clip": null
+    },
+    "eval": {
+      "every": 10,
+      "episodes": 50
+    },
+    "workers": 4
+  },
+  "algo": "SF",
+  "seed": 10,
+  "eps_sigma": 0.5471018520053658,
+  "delta_sigma": 1.522997955527572e-08,
+  "alpha_clip": 4051.5420198375373
+}
